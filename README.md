@@ -1,70 +1,124 @@
-# Getting Started with Create React App
+# 📝 Application ToDo avec Redux
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Une application de gestion de tâches moderne construite avec React et Redux Toolkit.
 
-## Available Scripts
+## 🚀 Fonctionnalités
 
-In the project directory, you can run:
+- **Ajouter des tâches** : Créez facilement de nouvelles tâches
+- **Marquer comme terminé** : Cochez les tâches pour les marquer comme terminées
+- **Modifier les tâches** : Éditez la description de vos tâches
+- **Supprimer les tâches** : Supprimez les tâches dont vous n'avez plus besoin
+- **Filtrer les tâches** : Visualisez toutes les tâches, seulement celles à faire, ou seulement celles terminées
+- **Interface moderne** : Design responsive et intuitif
 
-### `npm start`
+## 🛠️ Technologies utilisées
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **React** : Framework JavaScript pour l'interface utilisateur
+- **Redux Toolkit** : Gestion d'état global simplifiée
+- **React Redux** : Intégration React-Redux
+- **CSS3** : Styles modernes avec animations et design responsive
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 📁 Structure du projet
 
-### `npm test`
+```
+src/
+├── components/
+│   ├── AddTask.js          # Composant pour ajouter des tâches
+│   ├── AddTask.css         # Styles pour AddTask
+│   ├── Task.js             # Composant pour afficher une tâche
+│   ├── Task.css            # Styles pour Task
+│   ├── ListTask.js         # Composant pour lister les tâches
+│   └── ListTask.css        # Styles pour ListTask
+├── store/
+│   ├── store.js            # Configuration du store Redux
+│   └── todoSlice.js        # Slice Redux pour la gestion des tâches
+├── App.js                  # Composant principal
+├── App.css                 # Styles principaux
+└── index.js                # Point d'entrée de l'application
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 🎯 Composants principaux
 
-### `npm run build`
+### AddTask
+- Formulaire pour ajouter de nouvelles tâches
+- Validation pour éviter les tâches vides
+- Interface utilisateur intuitive
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Task
+- Affichage d'une tâche individuelle
+- Checkbox pour marquer comme terminé
+- Boutons pour modifier et supprimer
+- Mode édition inline
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### ListTask
+- Liste de toutes les tâches
+- Filtres pour afficher les tâches selon leur statut
+- Messages informatifs quand aucune tâche n'est présente
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 🔧 Installation et démarrage
 
-### `npm run eject`
+1. **Cloner le projet** :
+   ```bash
+   git clone <url-du-repo>
+   cd todo-app
+   ```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+2. **Installer les dépendances** :
+   ```bash
+   npm install
+   ```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+3. **Démarrer l'application** :
+   ```bash
+   npm start
+   ```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+4. **Ouvrir dans le navigateur** :
+   L'application sera disponible à l'adresse `http://localhost:3000`
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## 📊 État Redux
 
-## Learn More
+L'application utilise Redux Toolkit pour gérer l'état global :
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```javascript
+{
+  todos: {
+    tasks: [
+      {
+        id: 1234567890,
+        description: "Exemple de tâche",
+        isDone: false
+      }
+    ],
+    filter: "all" // "all", "done", "notDone"
+  }
+}
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Actions disponibles :
+- `addTask(description)` : Ajouter une nouvelle tâche
+- `toggleTask(id)` : Basculer le statut d'une tâche
+- `editTask({id, description})` : Modifier une tâche
+- `deleteTask(id)` : Supprimer une tâche
+- `setFilter(filter)` : Changer le filtre d'affichage
 
-### Code Splitting
+## 🎨 Design
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+- **Interface moderne** : Design épuré avec des ombres et des animations
+- **Responsive** : S'adapte à tous les écrans (desktop, tablette, mobile)
+- **Accessibilité** : Focus visible et navigation au clavier
+- **Animations** : Transitions fluides pour une meilleure expérience utilisateur
 
-### Analyzing the Bundle Size
+## 🔮 Améliorations futures possibles
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- Persistance des données (localStorage ou base de données)
+- Catégories pour les tâches
+- Dates d'échéance
+- Priorités
+- Recherche de tâches
+- Export/import des tâches
+- Mode sombre
 
-### Making a Progressive Web App
+## 📝 Licence
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Ce projet est open source et disponible sous licence MIT.
